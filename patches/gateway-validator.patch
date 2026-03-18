@@ -1,0 +1,9 @@
+--- a/src/gateway/validator.ts
++++ b/src/gateway/validator.ts
+@@ -128,7 +128,7 @@
+- if (pluginConfig.version !== requiredVersion) {
+-   throw new Error("Plugin version mismatch");
+- }
++ if (semver.lt(pluginConfig.version, requiredVersion)) {
++   throw new Error("Plugin version too old");
++ }
